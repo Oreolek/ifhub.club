@@ -875,6 +875,9 @@ class ActionBlog extends Action
         }
         $this->Viewer_SetOpenGraphProperty('article:published_time', date('c', strtotime($oTopic->getDatePublish())));
         if ($sImage = $oTopic->getPreviewImageWebPath(Config::Get('module.topic.default_preview_size'))) {
+            if (str_starts_with($sImage, '/') && !str_starts_with($sImage, '//')) {
+                $sImage = preg_replace('#^(https?://[^/]+).*#i', '$1', Router::GetPathRootWeb()) . $sImage;
+            }
             $this->Viewer_SetOpenGraphProperty('og:image', $sImage);
         }
         if ($aTags = $oTopic->getTagsArray()) {
@@ -2106,7 +2109,7 @@ class ActionBlog extends Action
                  */
                 $this->Session_Set('sBlogAvatarFileTmp', $sFileOriginal);
                 $this->Session_Set('sBlogAvatarFilePreviewTmp', $sFilePreview);
-                $this->Viewer_AssignAjax('path', $this->Fs_GetPathWeb($sFilePreview));
+                $this->Viewer_AssignAjax('path', $this->Media_GetImageWebPath($sFilePreview));
                 $this->Viewer_AssignAjax('original_width', $iOriginalWidth);
                 $this->Viewer_AssignAjax('original_height', $iOriginalHeight);
                 $this->Viewer_AssignAjax('width', $iWidth);

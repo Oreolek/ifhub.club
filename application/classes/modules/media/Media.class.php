@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -1046,6 +1046,9 @@ class ModuleMedia extends ModuleORM
     public function GetImageWebPath($sPath, $sSize = null)
     {
         $sPath = $this->Fs_GetPathWeb($sPath);
+        if (str_starts_with($sPath, rtrim(Router::GetPathRootWeb(), '/') . '/')) {
+            $sPath = preg_replace('#^https?://[^/]+#i', '', $sPath);
+        }
         if ($sSize) {
             return $this->GetImagePathBySize($sPath, $sSize);
         } else {
