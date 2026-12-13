@@ -151,7 +151,7 @@ class ActionSettings extends Action
                  */
                 $this->Session_Set('sPhotoFileTmp', $sFileOriginal);
                 $this->Session_Set('sPhotoFilePreviewTmp', $sFilePreview);
-                $this->Viewer_AssignAjax('path', $this->Media_GetImageWebPath($sFilePreview));
+                $this->Viewer_AssignAjax('path', $this->Fs_GetPathWeb($sFilePreview));
                 $this->Viewer_AssignAjax('original_width', $iOriginalWidth);
                 $this->Viewer_AssignAjax('original_height', $iOriginalHeight);
                 $this->Viewer_AssignAjax('width', $iWidth);

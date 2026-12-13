@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -476,6 +476,10 @@ class Router extends LsObject
 
     static public function GetFixPathWeb($sUrl, $bWithScheme = true)
     {
+        if (is_string($sUrl) && preg_match('#^https?://#i', $sUrl)) {
+            $sUrl = rtrim($sUrl, '\\/');
+            return $bWithScheme ? $sUrl : preg_replace('#^https?://#i', '', $sUrl);
+        }
         $sResult = '';
         $aPathFull = parse_url($sUrl);
         $sPath = preg_replace('/^(http|https):\/\/[^\/]+/i', '', $sUrl);
@@ -500,7 +504,7 @@ class Router extends LsObject
     }
 
     /**
-     * Возвращает веб адрес сайта с учетом типа коннекта (http или https) и нестандартных портов
+     * Возвращает настроенный веб адрес сайта
      *
      * @param bool $bWithScheme Возвращать в урле схему или нет
      *

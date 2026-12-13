@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -249,7 +249,8 @@ class ModuleAsset extends Module
             /**
              * Если необходимо, то меняем протокол на https
              */
-            if (Router::GetIsSecureConnection() and strtolower($sProtocol) == 'http://' and Config::Get('module.asset.force_https')) {
+            if (Router::GetIsSecureConnection() and strtolower($sProtocol) == 'http://' and Config::Get('module.asset.force_https')
+                and !str_starts_with($sFile, rtrim((string)Config::Get('path.root.web'), '/') . '/')) {
                 $sProtocol = 'https://';
             }
             /**
@@ -539,7 +540,7 @@ class ModuleAsset extends Module
     protected function Merge($aAssetItems, $sType, $bCompress = false)
     {
         $sCacheDir = Config::Get('path.cache_assets.server') . "/" . Config::Get('view.skin');
-        $sCacheFile = $sCacheDir . "/" . md5(serialize(array_keys($aAssetItems)) . '_head') . '.' . $sType;
+        $sCacheFile = $sCacheDir . "/" . md5(serialize(array_keys($aAssetItems)) . '_head' . ($sType == 'css' ? Config::Get('path.root.web') : '')) . '.' . $sType;
         /**
          * Если файла еще нет, то создаем его
          */
