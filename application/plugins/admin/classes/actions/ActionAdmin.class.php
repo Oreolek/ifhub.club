@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 /**
  * LiveStreet CMS
@@ -214,7 +214,7 @@ class PluginAdmin_ActionAdmin extends ActionPlugin
         /*
          * жалобы на пользователей
          */
-        $this->AddEventPreg('#^users$#iu', '#^complaints$#iu', '#^$#', 'Users::EventShowUserComplaints');
+        $this->AddEventPreg('#^users$#iu', '#^complaints$#iu', '#^(page(\d{1,5}))?$#iu', 'Users::EventShowUserComplaints');
         /*
          * удалить жалобу
          */
