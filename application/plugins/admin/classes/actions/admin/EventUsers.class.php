@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /**
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -623,7 +623,7 @@ class PluginAdmin_ActionAdmin_EventUsers extends Event
     public function EventBansList()
     {
         $this->SetTemplateAction('users/bans');
-        $this->SetPaging(2, 'bans.per_page');
+        $this->SetPaging(1, 'bans.per_page');
 
         $aSearchFilter = array();
 
