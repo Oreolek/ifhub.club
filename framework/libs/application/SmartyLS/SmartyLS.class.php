@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -54,6 +54,7 @@ class SmartyLS extends \Smarty\Smarty
                 'is_null', 'is_numeric', 'is_string', 'is_int', 'is_object', 'nl2br', 'strip_tags',
                 'html_entity_decode', 'urlencode', 'rawurlencode', 'base64_encode', 'md5', 'sha1', 'time',
                 'array_intersect', 'array_splice', 'end', 'memory_get_usage', 'memory_get_peak_usage',
+                'convert_long2ip',
             ] as $sFunction
         ) {
             if (function_exists($sFunction)) {
