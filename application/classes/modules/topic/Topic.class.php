@@ -250,6 +250,16 @@ class ModuleTopic extends Module
                 "topic_update_user_{$oTopic->getUserId()}",
                 "topic_new_blog_{$oTopic->getBlogId()}"
             ));
+            /**
+             * Уведомляем о публикации нового топика (включая отложенную публикацию)
+             */
+            if ($oTopic->getPublish()) {
+                $oAuthor = $oTopic->getUser();
+                IfhubNotify::send(
+                    'Новый пост: ' . $oTopic->getTitle() . ' from ' . ($oAuthor ? $oAuthor->getDisplayName() : ''),
+                    $oTopic->getText()
+                );
+            }
             return $oTopic;
         }
         return false;

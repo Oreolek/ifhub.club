@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*-------------------------------------------------------
 *
 *   LiveStreet Engine Social Networking
@@ -259,6 +259,8 @@ $config['module']['notify']['insert_single'] = false;    // Если опция 
 $config['module']['notify']['per_process'] = 10;       // Количество отложенных заданий, обрабатываемых одним крон-процессом
 $config['module']['notify']['dir'] = 'emails'; // Путь до папки с емэйлами относительно шаблона
 $config['module']['notify']['prefix'] = 'email';  // Префикс шаблонов емэйлов
+// Модуль Ifhub
+$config['module']['ifhub']['push_url'] = ''; // URL push-уведомлений вместе с токеном, например https://cloud.example.com/index.php/apps/uppush/push/TOKEN. Пустая строка - уведомления отключены
 
 // Модуль Security
 $config['module']['security']['hash'] = "livestreet_security_key"; // "примесь" к строке, хешируемой в качестве security-кода

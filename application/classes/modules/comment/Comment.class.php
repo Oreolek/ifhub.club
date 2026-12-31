@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 /*
  * LiveStreet CMS
  * Copyright © 2013 OOO "ЛС-СОФТ"
@@ -563,6 +563,20 @@ class ModuleComment extends Module
                 "comment_new_{$oComment->getTargetType()}_{$oComment->getTargetId()}"
             ));
             $oComment->setId($sId);
+            /**
+             * Уведомляем о новом комментарии
+             */
+            $oAuthor = $this->User_GetUserById($oComment->getUserId());
+            $oTarget = null;
+            if ($oComment->getTargetType() == 'topic') {
+                $oTarget = $this->Topic_GetTopicById($oComment->getTargetId());
+            } elseif ($oComment->getTargetType() == 'talk') {
+                $oTarget = $this->Talk_GetTalkById($oComment->getTargetId());
+            }
+            IfhubNotify::send(
+                'Новый комментарий от ' . ($oAuthor ? $oAuthor->getDisplayName() : '') . ' к посту ' . ($oTarget ? $oTarget->getTitle() : ''),
+                $oComment->getText()
+            );
             return $oComment;
         }
         return false;
